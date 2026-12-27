@@ -236,7 +236,7 @@ class StudentViewTest(APITestCase):
             first_name="Student",
             last_name="User"
         )
-        self.client.login(email="studentuser@email.com", password="Studentpass123")
+        self.client.force_authenticate(user=self.user)
         
         
     def test_student_list_view(self):
@@ -256,7 +256,7 @@ class TeacherViewTest(APITestCase):
             first_name="Teacher",
             last_name="User"
         )
-        self.client.login(email="teacheruser@email.com", password="Teacherpass123")
+        self.client.force_authenticate(user=self.user)
 
     def test_teacher_list(self):
         url = reverse("teacher-list")

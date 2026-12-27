@@ -1,19 +1,21 @@
-from rest_framework import viewsets, status
+from rest_framework import mixins, viewsets, status
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from users.models import CustomUser
 from users.api.serializers import CustomUserSerializer, RegisterSerializer, ChangePasswordSerializer, LoginSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class CustomUserViewSet(viewsets.ModelViewSet):
-    queryset = CustomUser.objects.all()
+    queryset = CustomUser.objects.all().order_by("id")
     serializer_class = CustomUserSerializer
+    permission_classes = [IsAdminUser]
     
     
-class RegisterViewSet(viewsets.ModelViewSet):
+class RegisterViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
     queryset = CustomUser.objects.all()
     serializer_class = RegisterSerializer
+    permission_classes = [AllowAny]
     
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)

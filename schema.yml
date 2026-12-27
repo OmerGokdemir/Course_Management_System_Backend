@@ -57,22 +57,6 @@ paths:
                 $ref: '#/components/schemas/Login'
           description: ''
   /api-user/register/:
-    get:
-      operationId: api_user_register_list
-      tags:
-      - api-user
-      security:
-      - jwtAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Register'
-          description: ''
     post:
       operationId: api_user_register_create
       tags:
@@ -99,110 +83,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/Register'
           description: ''
-  /api-user/register/{id}/:
-    get:
-      operationId: api_user_register_retrieve
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this custom user.
-        required: true
-      tags:
-      - api-user
-      security:
-      - jwtAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Register'
-          description: ''
-    put:
-      operationId: api_user_register_update
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this custom user.
-        required: true
-      tags:
-      - api-user
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Register'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/Register'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/Register'
-        required: true
-      security:
-      - jwtAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Register'
-          description: ''
-    patch:
-      operationId: api_user_register_partial_update
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this custom user.
-        required: true
-      tags:
-      - api-user
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedRegister'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/PatchedRegister'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/PatchedRegister'
-      security:
-      - jwtAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Register'
-          description: ''
-    delete:
-      operationId: api_user_register_destroy
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this custom user.
-        required: true
-      tags:
-      - api-user
-      security:
-      - jwtAuth: []
-      - {}
-      responses:
-        '204':
-          description: No response body
   /api-user/users/:
     get:
       operationId: api_user_users_list
@@ -210,7 +90,6 @@ paths:
       - api-user
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -238,7 +117,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '201':
           content:
@@ -260,7 +138,6 @@ paths:
       - api-user
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -293,7 +170,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -325,7 +201,6 @@ paths:
               $ref: '#/components/schemas/PatchedCustomUser'
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -346,7 +221,6 @@ paths:
       - api-user
       security:
       - jwtAuth: []
-      - {}
       responses:
         '204':
           description: No response body
@@ -357,7 +231,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -385,7 +258,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '201':
           content:
@@ -406,7 +278,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -438,7 +309,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -469,7 +339,6 @@ paths:
               $ref: '#/components/schemas/PatchedCourse'
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -489,18 +358,162 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '204':
           description: No response body
-  /api/students/:
+  /api/schema/:
     get:
-      operationId: api_students_list
+      operationId: api_schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
       tags:
       - api
       security:
       - jwtAuth: []
       - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/students/:
+    get:
+      operationId: api_students_list
+      description: Staff see every student, other users see only their own record.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
       responses:
         '200':
           content:
@@ -512,6 +525,7 @@ paths:
           description: ''
     post:
       operationId: api_students_create
+      description: Staff see every student, other users see only their own record.
       tags:
       - api
       requestBody:
@@ -528,7 +542,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '201':
           content:
@@ -539,6 +552,7 @@ paths:
   /api/students/{id}/:
     get:
       operationId: api_students_retrieve
+      description: Staff see every student, other users see only their own record.
       parameters:
       - in: path
         name: id
@@ -549,7 +563,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -559,6 +572,7 @@ paths:
           description: ''
     put:
       operationId: api_students_update
+      description: Staff see every student, other users see only their own record.
       parameters:
       - in: path
         name: id
@@ -581,7 +595,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -591,6 +604,7 @@ paths:
           description: ''
     patch:
       operationId: api_students_partial_update
+      description: Staff see every student, other users see only their own record.
       parameters:
       - in: path
         name: id
@@ -612,7 +626,6 @@ paths:
               $ref: '#/components/schemas/PatchedStudent'
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -622,6 +635,7 @@ paths:
           description: ''
     delete:
       operationId: api_students_destroy
+      description: Staff see every student, other users see only their own record.
       parameters:
       - in: path
         name: id
@@ -632,7 +646,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '204':
           description: No response body
@@ -643,7 +656,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -671,7 +683,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '201':
           content:
@@ -692,7 +703,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -724,7 +734,6 @@ paths:
         required: true
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -755,7 +764,6 @@ paths:
               $ref: '#/components/schemas/PatchedTeacher'
       security:
       - jwtAuth: []
-      - {}
       responses:
         '200':
           content:
@@ -775,7 +783,6 @@ paths:
       - api
       security:
       - jwtAuth: []
-      - {}
       responses:
         '204':
           description: No response body
@@ -940,22 +947,6 @@ components:
           type: boolean
         is_staff:
           type: boolean
-    PatchedRegister:
-      type: object
-      properties:
-        email:
-          type: string
-          format: email
-          maxLength: 254
-        first_name:
-          type: string
-          maxLength: 30
-        last_name:
-          type: string
-          maxLength: 30
-        password:
-          type: string
-          writeOnly: true
     PatchedStudent:
       type: object
       properties:

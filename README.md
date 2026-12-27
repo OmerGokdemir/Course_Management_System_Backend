@@ -31,7 +31,11 @@ cd Course_Management_System_Backend
 pip install -r requirements.txt
 ```
 
-3. PostgreSQL'de `course_management_system` adında bir veritabanı oluşturun ve `core/settings.py` içindeki `DATABASES` bilgilerini kendinize göre düzenleyin.
+3. PostgreSQL'de `course_management_system` adında bir veritabanı oluşturun. `.env.example` dosyasını `.env` adıyla kopyalayıp veritabanı bilgilerinizi yazın. `SECRET_KEY` için şu komutun çıktısını tek tırnak içinde kullanın:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
 4. Tabloları oluşturup sunucuyu başlatın:
 
@@ -50,7 +54,7 @@ API dokümantasyonu: http://127.0.0.1:8000/
 | `/api-user/register/` | Kullanıcı kaydı |
 | `/api-user/login/` | Giriş, JWT alma |
 | `/api-user/change-password/` | Şifre değiştirme (giriş gerekir) |
-| `/api-user/users/` | Kullanıcı işlemleri |
+| `/api-user/users/` | Kullanıcı işlemleri (yalnızca yönetici) |
 | `/api/teachers/` | Öğretmen işlemleri |
 | `/api/courses/` | Ders işlemleri |
 | `/api/students/` | Öğrenci işlemleri |
@@ -58,14 +62,24 @@ API dokümantasyonu: http://127.0.0.1:8000/
 
 Giriş gerektiren isteklerde token şu başlıkla gönderilir: `Authorization: Bearer <access_token>`
 
+## Yetkiler
+
+- **Girişsiz:** yalnızca kayıt, giriş ve API dokümantasyonu
+- **Kullanıcı:** öğretmenleri ve dersleri görür, öğrenci kayıtlarından yalnızca kendisininkini görür
+- **Yönetici (`is_staff`):** tüm kayıtları ekler, günceller ve siler
+
+## Testler
+
+```bash
+python manage.py test
+```
+
 ## Klasör yapısı
 
 - `core/`: proje ayarları ve ana URL'ler
 - `users/`: kullanıcı modeli, kayıt ve giriş
 - `students/`: öğretmen, ders ve öğrenci modülleri
 - `schema.yml`: OpenAPI şeması
-
-> Bu bir örnek projedir. Canlı ortamda kullanmadan önce kayıt adreslerine yetki kontrolü eklenmeli, gizli anahtar ve veritabanı şifresi ortam değişkenlerine taşınmalıdır.
 
 ## Lisans
 
@@ -97,7 +111,13 @@ cd Course_Management_System_Backend
 pip install -r requirements.txt
 ```
 
-Create a PostgreSQL database named `course_management_system` and adjust `DATABASES` in `core/settings.py`, then run:
+Create a PostgreSQL database named `course_management_system`. Copy `.env.example` to `.env`, fill in your database details and set `SECRET_KEY` (in single quotes) to the output of:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Then run:
 
 ```bash
 python manage.py migrate
@@ -107,7 +127,13 @@ python manage.py runserver
 
 API documentation: http://127.0.0.1:8000/. The endpoints are listed in the table above.
 
-> This is a sample project. Before production use, add permission checks to the record endpoints and move the secret key and database password to environment variables.
+## Permissions
+
+- **Anonymous:** registration, login and API documentation only
+- **User:** can read teachers and courses, and only their own student record
+- **Staff (`is_staff`):** can create, update and delete all records
+
+Run the tests with `python manage.py test`.
 
 ## License
 

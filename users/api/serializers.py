@@ -2,6 +2,7 @@ from rest_framework import serializers
 from users.models import CustomUser
 import re
 from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
 
 
 
@@ -12,7 +13,7 @@ class CustomUserSerializer(serializers.ModelSerializer):
         
         
 class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, validators=[validate_password])
     
     class Meta:
         model = CustomUser
